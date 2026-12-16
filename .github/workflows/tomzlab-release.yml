@@ -25,7 +25,7 @@ jobs:
     environment: production
     env:
       SITE_SHA: ${{ inputs.site_sha }}
-      FOLIO_SHA: 7d06408aa25bde1b00409366cf302883af67592f
+      FOLIO_SHA: aa83c3ee400024495dd9075c6e64115739a2b95a
 
     steps:
       - name: Checkout production release rules
@@ -77,7 +77,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm run build -w @uichat-mira/folio
           npm pack --ignore-scripts --workspace @uichat-mira/folio --pack-destination ../
-          test -f ../uichat-mira-folio-0.1.1.tgz
+          test -f ../uichat-mira-folio-0.3.2.tgz
 
       - name: Build and verify the complete public website
         shell: bash
@@ -88,7 +88,7 @@ jobs:
         run: |
           set -euo pipefail
           npm ci --ignore-scripts --no-audit --no-fund
-          npm install --ignore-scripts --no-save --package-lock=false ../uichat-mira-folio-0.1.1.tgz
+          npm install --ignore-scripts --no-save --package-lock=false ../uichat-mira-folio-0.3.2.tgz
           npm run test:contract
           npm run typecheck
           npm run build
